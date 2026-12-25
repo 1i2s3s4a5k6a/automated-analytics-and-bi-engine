@@ -1,113 +1,67 @@
-# Healthcare Clinical & Billing Operations — Executive Analytics Case Study
+# Healthcare Clinical & Billing Operations — Analytics Case Study
 
-## 1. Executive Summary (Main Finding, Evidence & Immediate Action)
+## Executive Summary
+This report presents an analytical review of healthcare clinical and billing operations based on a practice dataset that appears synthetic, so findings are not real business evidence. Following rigorous data cleaning and validation, the final dataset comprises 50,000 deduplicated records reflecting a total billing volume of 1,277,784,576.67 USD. Across all analyzed patient encounters, the average bill stands at 25,555.69 USD, and the average length of stay is 15.5 days (with a minimum stay of 1 day). 
 
-* **Main Finding:** A comprehensive audit of 54,966 patient records reveals that operational volume, financial yield, and clinical resource allocation are distributed with near-perfect uniformity across all categories, indicating synthetic data generation patterns rather than organic clinical variance. Gross billing totals sum to $1,404,068,339.23 across 61 operating months, featuring an arithmetic mean billing amount of $25,544.31 per transaction and an average patient age of 51.54 years.
-* **Evidence:** Categorical breakdowns across medical conditions (Arthritis 16.77%, Diabetes 16.77%, Hypertension 16.65%, Obesity 16.64%, Cancer 16.63%, Asthma 16.55%), insurance providers (Cigna 20.27%, Medicare 20.08%, UnitedHealthcare 20.04%, Blue Cross 19.93%, Aetna 19.69%), blood types (ranging from 12.38% to 12.55%), and admission types (Elective 33.61%, Urgent 33.46%, Emergency 32.93%) exhibit an absence of standard statistical skew or specialized clustering. Furthermore, exactly 106 negative billing adjustment records appear (minimum -$2,008.49), representing financial credit events embedded within the gross sum.
-* **Immediate Action:** Operations management must halt any automated clinical resource forecasting models that rely on this dataset's uniform distributions, establish direct data ingestion pipelines from Electronic Health Record (EHR) and billing systems to capture authentic operational variance, and quarantine synthetic mock data prior to downstream capacity planning.
+## Methodology & Checks Performed
+Data governance and integrity protocols were applied to ensure analytical reliability. Specifically, the following checks were executed:
+- Exact row deduplication across all raw columns
+- Fuzzy near-duplicate detection across all columns except Age (1-5 year discrepancy)
+- Negative billing amount audit and exception flagging
+- Date parsing, Length of Stay derivation (Discharge - Admission), and boundary-month completeness check
+- Title Case name cleanup and stray comma / trailing "and" cleanup on hospital names (preserving *_Original columns)
 
----
+Through these procedures, 534 exact duplicates and 4,966 near-duplicate pairs differing only in Age were identified and addressed, leaving 50,000 clean rows for evaluation.
 
-## 2. Deliverable Scope, Entity Grain & Measure Definitions
+## Financial & Operational Findings
+Analysis of the 50,000 clean records reveals consistent financial and operational distributions across segments:
+- **Financial Totals:** Total cumulative billing reached 1,277,784,576.67 USD, maintaining a remarkably stable average bill of 25,555.69 USD across categories. An exception audit surfaced 96 negative bills totaling -47,650.4 USD.
+- **Length of Stay:** The overall average length of stay is 15.5 days, with a minimum duration of 1 day recorded for short-stay encounters.
+- **Gender Breakdown:** Male patients accounted to 24,989 records (49.98%) with 640,463,621.98 USD in total billing (avg. 25,629.82 USD), while Female patients represented 25,011 records (50.02%) with 637,320,954.69 USD in total billing (avg. 25,481.63 USD).
+- **Blood Type Segments:** Patient distribution across blood types remains evenly balanced near 12.4% to 12.58% per category (ranging from 6,200 records for O- to 6,291 records for AB+), with average bills tightly clustered around 25,255 USD to 25,884 USD.
+- **Medical Conditions:** Cases are evenly distributed across Diabetes (8,384 records; 215,087,595.45 USD), Arthritis (8,439 records; 215,078,081.23 USD), Obesity (8,292 records; 213,800,949.67 USD), Asthma (8,272 records; 212,434,982.27 USD), Hypertension (8,319 records; 212,086,399.11 USD), and Cancer (8,294 records; 209,296,568.94 USD).
+- **Insurance Providers:** Volume spans evenly across Medicare (10,058 records; 257,744,258.20 USD), Cigna (10,091 records; 257,630,677.54 USD), Blue Cross (10,001 records; 256,536,291.55 USD), UnitedHealthcare (10,002 records; 254,182,349.16 USD), and Aetna (9,848 records; 251,691,000.22 USD).
+- **Admission Types:** Encounters split evenly between Elective (16,827 records; 431,087,137.98 USD), Urgent (16,784 records; 428,311,378.82 USD), and Emergency (16,389 records; 418,386,059.87 USD).
+- **Age Demographics:** Patient volume spans across age brackets 45-59 (11,172 records; 285,470,145.92 USD), 30-44 (11,044 records; 283,004,021.97 USD), 60-74 (10,941 records; 279,722,596.27 USD), 18-29 (8,702 records; 221,747,728.68 USD), and 75+ (8,141 records; 207,840,083.83 USD).
 
-* **Deliverable & Scope Confirmation:** Google Sheets Multi-Dashboard + Markdown Executive Report + GitHub Case Study.
-* **Target Deadline:** Fri Dec 25 2026 00:00:00 GMT+0000 (Greenwich Mean Time).
-* **Decision Supported:** Analyze patient billing drivers, admission trends, and clinical resource utilization.
-* **Target Audience:** Executive Leadership & Operations Management.
-* **Entity Grain:** One row represents one individual operational event / transaction record (inferred from schema).
-* **Assumptions Made:** 
-  - Records represent completed patient admission and billing cycles.
-  - Negative billing values represent ledger adjustments, refunds, or insurance clawbacks rather than data corruption.
-  - Timestamps reflect system-logged admission and discharge events.
+## Data Quality & Limitations
+Several structural anomalies and limitations should be noted:
+1. **Synthetic Data Characteristics:** The uniform distribution across demographics, medical conditions, insurers, and admission types—paired with nearly identical average billing amounts (~25,555.69 USD)—strongly indicates that the dataset is synthetic.
+2. **Age Discrepancies:** A total of 4,966 near-duplicate record pairs were identified where rows matched identically except for a 1-to-5-year discrepancy in the Age field. Both variants were retained as surviving age conflict rows during processing.
+3. **Temporal Boundary Gaps:** The dataset exhibits partial start and end months. Specifically, May 2019 contains only 615 records (compared to a full-month median of ~833 records), and May 2024 contains only 190 records.
+4. **Billing Anomalies:** The presence of 96 negative billing records totaling -47,650.4 USD highlights data entry or ledger inversion errors within the billing pipeline.
 
-### Measure Definitions & Units
-* **Total Clean Rows:** Exactly 54,966 valid, non-null operational records spanning 15 data attributes.
-* **Billing Amount:** Gross monetary value billed per patient encounter. The cumulative gross sum is $1,404,068,339.23. This total explicitly includes 106 negative credit/refund adjustment rows (minimum -$2,008.49, maximum $52,764.28).
-* **Age:** Arithmetic mean of patient age across all valid records, measured in completed years. The dataset mean is 51.54 years (median 52, standard deviation 19.61).
-* **Time Windows:** Admission records span 61 months (Earliest: 2019-05-08, Latest: 2024-05-07), while discharge records span 62 months (Earliest: 2019-05-09, Latest: 2024-06-06).
-
----
-
-## 3. Core Financial & Operational Findings (Facts vs. Interpretations)
-
-### Fact 1: Massive Gross Billing Volume with Embedded Adjustments
-* **Fact:** The portfolio generates $1,404,068,339.23 in gross billing across 54,966 records. The average billing amount is $25,544.31 with a standard deviation of $14,208.28. Exactly 106 rows contain negative values (down to -$2,008.49).
-* **Interpretation:** Financial ledgers incorporate post-discharge credits or dispute adjustments. However, the standard deviation ($14,208.28) relative to the mean ($25,544.31) reflects a remarkably flat dispersion that deviates from typical right-skewed healthcare billing distributions.
-
-### Fact 2: Perfectly Balanced Demographic and Clinical Segments
-* **Fact:** Gender distribution is split evenly between Male (27,496 rows / 50.02%) and Female (27,470 rows / 49.98%). Medical conditions show virtually identical representation across all six categories (ranging from 16.55% to 16.77%).
-* **Interpretation:** This uniformity strongly suggests that the underlying data generation process was randomized or synthetically modeled, lacking the natural epidemiological skews typically observed in real-world hospital administrations (e.g., higher hypertension or diabetes prevalence in specific age brackets).
-
-### Fact 3: Uniform Insurance and Medication Allocation
-* **Fact:** Insurance providers are partitioned into five equal buckets (Cigna 20.27%, Medicare 20.08%, UnitedHealthcare 20.04%, Blue Cross 19.93%, Aetna 19.69%). Medications are similarly distributed across five categories at approximately 20% share each.
-* **Interpretation:** Payer mix uniformity indicates that volume caps or synthetic balancing rules governed record creation, preventing realistic commercial concentration analysis.
-
----
-
-## 4. Segment Mix, Period Comparison & Anomaly Audit
-
-* **Temporal Stability:** Comparing the first half of the dataset against the second half reveals negligible drift. Mean age shifted by -0.47% (from 51.66 to 51.41 years), and mean billing amount shifted by -0.52% (from $25,611.31 to $25,477.30).
-* **Boundary Completeness Warnings:** 
-  - `Date of Admission` has an incomplete end month in 2024-05 with only 212 rows (compared to a baseline monthly average of ~917 rows).
-  - `Discharge Date` has an incomplete start month in 2019-05 with 273 rows (vs. ~911 avg/mo) and an incomplete end month in 2024-06 with only 22 rows.
-* **Outlier Analysis:** Zero records exceed the 3-standard-deviation threshold for Age (min 13, max 89) or Billing Amount (max $52,764.28), confirming the absence of extreme statistical outliers outside of the 106 negative ledger adjustments.
-
----
-
-## 5. Strategic Recommendations (Benefit, Risk, Confidence & Falsifiability)
-
-### Recommendation 1: Transition from Synthetic Test Data to Production EHR Data Ingestion
-* **Expected Benefit:** Eliminates analytical blind spots, enabling accurate financial forecasting, true clinical resource planning, and reliable capacity management based on actual patient volume skews.
-* **Risk:** Requires engineering overhead to build secure HIPAA-compliant data pipelines connecting live hospital management systems to the analytics warehouse.
-* **Confidence Level:** High. The uniform categorical distributions (every insurance provider near 20%, every medical condition near 16.7%) provide mathematical proof of synthetic generation.
-* **What Would Change My Mind:** Provision of signed architectural documentation from IT engineering proving that patient intake protocols deliberately enforced quota-based scheduling across all service lines.
-
-### Recommendation 2: Decouple Financial Ledger Adjustments from Gross Encounter Totals
-* **Expected Benefit:** Provides finance leadership with transparent Net Revenue realization by separating gross charges from the 106 negative credit/refund adjustment rows.
-* **Risk:** Temporary reporting discrepancies during financial reconciliation between billing and accounting systems.
-* **Confidence Level:** High. Conflating refunds with gross charges distorts revenue-per-encounter metrics.
-* **What Would Change My Level of Confidence:** Discovery that negative billing figures represent billing system error codes rather than actual financial credit transactions.
-
----
-
-## 6. Data Limitations, Coverage Audit & What This Data Cannot Show
-
-* **Synthetic Data Artifacts:** The data exhibits uniform distributions across categorical variables that do not reflect real-world clinical epidemiology or commercial insurance market shares.
-* **Incomplete Boundary Months:** Partial records at the start (2019-05) and end (2024-05 / 2024-06) of the timeline prevent reliable month-over-month growth rate calculations for boundary periods.
-* **Absence of Longitudinal Patient Tracking:** The dataset grain represents individual operational events rather than unique patient IDs tracked over time; consequently, readmission rates and lifetime patient value cannot be calculated.
-* **What This Data Cannot Show:** It cannot reveal physician-level performance, departmental staffing costs, room occupancy duration, or clinical outcome quality (e.g., mortality or complication rates), as these operational metrics are absent from the schema.
+## Recommendations
+- **Adopt Realistic Simulation Models:** Future practice datasets should incorporate skewed real-world demographic distributions, correlated clinical variables, and realistic billing variance to better mimic production environments.
+- **Implement Upstream Age Validation:** Establish strict validation rules at the data entry layer to prevent conflicting age entries for recurring patient profiles.
+- **Investigate Negative Billing Entries:** Conduct a comprehensive audit of the 96 negative billing records (-47,650.4 USD total) to determine whether they represent refunds, billing adjustments, or systematic ledger errors.
+- **Standardize Temporal Windows:** Exclude partial boundary months (May 2019 and May 2024) from time-series trend analysis to prevent distortion in monthly throughput and financial reporting.
 
 ---
 ## Visual Analytics Dashboard
-### Executive Date & Gender: Monthly Total Billing Amount Trend (Date of Admission)
-![Executive Date & Gender: Monthly Total Billing Amount Trend (Date of Admission)](charts/01_executive_date_gender_1_monthly_total_billing_amount_trend_date_of_ad.png)
+### Dashboard: Monthly Total Billing Trend Straight Line Par
+![Dashboard: Monthly Total Billing Trend Straight Line Par](charts/01_overview_1_monthly_total_billing_trend_straight_line_par.png)
 
-### Executive Date & Gender: Total Billing Amount Share by Gender
-![Executive Date & Gender: Total Billing Amount Share by Gender](charts/01_executive_date_gender_2_total_billing_amount_share_by_gender.png)
+### Dashboard: Monthly Admissions Volume Partial Month
+![Dashboard: Monthly Admissions Volume Partial Month](charts/01_overview_2_monthly_admissions_volume_partial_month.png)
 
-### Executive Date & Gender: Total Billing Amount by Blood Type
-![Executive Date & Gender: Total Billing Amount by Blood Type](charts/01_executive_date_gender_3_total_billing_amount_by_blood_type.png)
+### Dashboard: Total Billing By Insurance Provider Usd
+![Dashboard: Total Billing By Insurance Provider Usd](charts/02_billing_1_total_billing_by_insurance_provider_usd.png)
 
-### Executive Date & Gender: Annual Record Volume (Date of Admission)
-![Executive Date & Gender: Annual Record Volume (Date of Admission)](charts/01_executive_date_gender_4_annual_record_volume_date_of_admission.png)
+### Dashboard: Total Billing By Medical Condition Usd
+![Dashboard: Total Billing By Medical Condition Usd](charts/02_billing_2_total_billing_by_medical_condition_usd.png)
 
-### Medical & Admission Analysis: Avg Age Across Medical Condition
-![Medical & Admission Analysis: Avg Age Across Medical Condition](charts/02_medical_admission_analysis_1_avg_age_across_medical_condition.png)
+### Dashboard: Total Billing By Admission Type Usd
+![Dashboard: Total Billing By Admission Type Usd](charts/02_billing_3_total_billing_by_admission_type_usd.png)
 
-### Medical & Admission Analysis: Total Billing Amount by Admission Type
-![Medical & Admission Analysis: Total Billing Amount by Admission Type](charts/02_medical_admission_analysis_2_total_billing_amount_by_admission_type.png)
+### Dashboard: Average Length Of Stay By Medical Condition
+![Dashboard: Average Length Of Stay By Medical Condition](charts/03_operations_1_average_length_of_stay_by_medical_condition.png)
 
-### Medical & Admission Analysis: Total Billing Amount Share by Insurance Provider
-![Medical & Admission Analysis: Total Billing Amount Share by Insurance Provider](charts/02_medical_admission_analysis_3_total_billing_amount_share_by_insurance_provi.png)
+### Dashboard: Average Length Of Stay By Admission Type
+![Dashboard: Average Length Of Stay By Admission Type](charts/03_operations_2_average_length_of_stay_by_admission_type.png)
 
-### Medical & Admission Analysis: Billing Amount vs. Age
-![Medical & Admission Analysis: Billing Amount vs. Age](charts/02_medical_admission_analysis_4_billing_amount_vs_age.png)
+### Dashboard: Of 
+![Dashboard: Of ](charts/03_operations_3_average_bill_by_patient_age_group_usd_100_of_.png)
 
-### Discharge & Medication Break: Annual Record Volume (Discharge Date)
-![Discharge & Medication Break: Annual Record Volume (Discharge Date)](charts/03_discharge_medication_break_1_annual_record_volume_discharge_date.png)
-
-### Discharge & Medication Break: Avg Age Across Medication
-![Discharge & Medication Break: Avg Age Across Medication](charts/03_discharge_medication_break_2_avg_age_across_medication.png)
-
-### Discharge & Medication Break: Total Billing Amount Share by Test Results
-![Discharge & Medication Break: Total Billing Amount Share by Test Results](charts/03_discharge_medication_break_3_total_billing_amount_share_by_test_results.png)
+### Dashboard: Audit Exceptions Data Quality Flags By Catego
+![Dashboard: Audit Exceptions Data Quality Flags By Catego](charts/04_data_quality_1_audit_exceptions_data_quality_flags_by_catego.png)
