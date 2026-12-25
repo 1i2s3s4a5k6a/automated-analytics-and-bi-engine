@@ -52,7 +52,7 @@ Whether investigating a complex dataset manually from raw records or architectin
 
 ## Governance & Quality Standard
 
-Every project in this repository adheres to a **20-Rule Senior Data Analyst & Automation Engineering Charter**:
+**Every project in this repository is governed by four core engineering pillars (enforced via our internal 20-Rule Senior Data Analyst & Automation Charter):**
 1. **Zero Estimation:** Missing or malformed records are quarantined—never imputed or guessed.
 2. **100% Reconciliation:** Every metric and chart ties directly to verified `Clean_Data` totals.
 3. **Interactive & Publication-Ready Visuals:** Explicit units, active date windows, comma-separated number formatting (zero scientific notation), and filter-reactive chart backing queries.
