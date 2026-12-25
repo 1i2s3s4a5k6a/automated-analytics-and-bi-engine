@@ -82,5 +82,5 @@
 ### AVG AGE ACROSS MEDICATION
 ![03_discharge_medication_break_2_avg_age_across_medication.png](charts/03_discharge_medication_break_2_avg_age_across_medication.png)
 
-### TOTAL BILLING AMOUNT SHARE BY TEST RES
+### TOTAL BILLING AMOUNT SHARE BY TEST RESULT
 ![03_discharge_medication_break_3_total_billing_amount_share_by_test_res.png](charts/03_discharge_medication_break_3_total_billing_amount_share_by_test_res.png)
