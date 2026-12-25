@@ -11,7 +11,7 @@
 ## 2. Deliverable Scope, Entity Grain & Measure Definitions
 
 * **Deliverable & Scope Confirmation:** This audit delivers the **Google Sheets Multi-Dashboard + Markdown Executive Report + GitHub Case Study** to support the decision of analyzing patient billing drivers, admission trends, and clinical resource utilization.
-* **Target Audience & Deadline:** Executive Leadership & Operations Management. Target completion deadline: **Fri Dec 25 2026 00:00:00 GMT+0000 (Greenwich Mean Time)**.
+* **Target Audience & Deadline:** Executive Leadership & Operations Management. Target completion deadline: **Mon Dec 28 2026 00:00:00 GMT+0000 (Greenwich Mean Time)**.
 * **Entity Grain:** One row represents **one individual operational event / transaction record** (inferred from schema), totaling exactly **54,966** clean rows across **15** attributes.
 * **Measure Definitions & Units:**
   * **Billing Amount:** Gross sum of financial charges across 54,966 records, measured in USD ($), explicitly inclusive of 106 negative credit/refund adjustment rows (gross sum: $1,404,068,339.23; mean: $25,544.31; median: $25,542.75).
