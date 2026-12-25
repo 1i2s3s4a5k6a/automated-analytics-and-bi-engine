@@ -9,7 +9,7 @@
 ## 2. Deliverable Scope, Entity Grain & Measure Definitions
 
 * **Confirmed Deliverable:** Google Sheets Multi-Dashboard + Markdown Executive Report + GitHub Case Study.
-* **Target Deadline:** Fri Dec 25 2026 00:00:00 GMT+0000 (Greenwich Mean Time).
+* **Target Deadline:** Mon Dec 28 2026 10:00:00 GMT+0000 (Greenwich Mean Time).
 * **Decision Supported:** Analyze patient billing drivers, admission trends, and clinical resource utilization.
 * **Target Audience:** Executive Leadership & Operations Management.
 * **Entity Grain:** One individual operational event / transaction record (inferred from schema).
