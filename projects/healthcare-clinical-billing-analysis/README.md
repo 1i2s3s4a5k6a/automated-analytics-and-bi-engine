@@ -61,7 +61,7 @@
 ### TOTAL BILLING AMOUNT BY BLOOD TYPE
 ![01_executive_date_gender_3_total_billing_amount_by_blood_type.png](charts/01_executive_date_gender_3_total_billing_amount_by_blood_type.png)
 
-### MONTHLY RECORD VOLUME DATE OF ADMISSIO
+### MONTHLY RECORD VOLUME DATE OF ADMISSION
 ![01_executive_date_gender_4_monthly_record_volume_date_of_admissio.png](charts/01_executive_date_gender_4_monthly_record_volume_date_of_admissio.png)
 
 ### AVG AGE ACROSS MEDICAL CONDITION
@@ -70,7 +70,7 @@
 ### TOTAL BILLING AMOUNT BY ADMISSION TYPE
 ![02_medical_admission_analysis_2_total_billing_amount_by_admission_type.png](charts/02_medical_admission_analysis_2_total_billing_amount_by_admission_type.png)
 
-### TOTAL BILLING AMOUNT SHARE BY INSURANC
+### TOTAL BILLING AMOUNT SHARE BY INSURANCE
 ![02_medical_admission_analysis_3_total_billing_amount_share_by_insuranc.png](charts/02_medical_admission_analysis_3_total_billing_amount_share_by_insuranc.png)
 
 ### BILLING AMOUNT VS AGE
